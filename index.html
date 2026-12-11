@@ -84,9 +84,9 @@
         <li>篩選 F 欄「配送方式」，僅保留 <code>數位發送</code> 的資料列，非數位發送的資料列將自動刪除。</li>
         <li>排除「訂單狀態」為 <code>已取消</code> 的資料列。</li>
         <li>依 B 欄「主單編號」去重統計並於前台顯示數位發送總筆數（相同主單編號重複出現時僅計為 1 筆）。</li>
-        <li>在原本 R 欄「商品單價」左方插入 R 欄「商品定價」，原商品單價移至 S 欄，並在 T 欄新增「活動折扣」。</li>
-        <li>商品定價依「商品料號」對照指定售價；未在對照表的料號會保留空白，並在完成訊息中提示筆數。</li>
-        <li>活動折扣 =（商品定價 − 商品單價）× 數量。同一「主單編號」的活動折扣會加總至該主單的第一列，其餘列填 0。</li>
+        <li>在原本 R 欄「商品單價」左方插入 R 欄「商品訂價」，原商品單價移至 S 欄，並在 T 欄新增「活動折扣」。</li>
+        <li>商品訂價依「商品料號」對照指定售價；未在對照表的料號會保留空白，並在完成訊息中提示筆數。</li>
+        <li>活動折扣 =（商品訂價 − 商品單價）× 數量。同一「主單編號」的活動折扣會加總至該主單的第一列，其餘列填 0。</li>
       </ul>
       <p class="note">此工具只在您的瀏覽器內讀取與處理資料。CSV／TXT 會自動辨識 UTF-8 或 Big5 編碼；首次開啟需要網路載入 Excel 解析元件。</p>
     </section>
@@ -177,7 +177,7 @@
         }
 
         const output = rows.slice(0, headerRow).map(row => row.slice());
-        const newHeader = header.slice(0, unitPriceIndex).concat(['商品定價', '商品單價', '活動折扣'], header.slice(unitPriceIndex + 1));
+        const newHeader = header.slice(0, unitPriceIndex).concat(['商品訂價', '商品單價', '活動折扣'], header.slice(unitPriceIndex + 1));
         output.push(newHeader);
 
         const working = [];
@@ -311,7 +311,7 @@
           XLSX.writeFile(current.workbook, `${baseName}_已整理.xlsx`, { bookType: 'xlsx', compression: true });
           show(
             `完成：已整理 ${sheets} 個工作表，共有 ${formatCount(digitalOrders)} 筆數位發送訂單（保留 ${formatCount(kept)} 列明細），已刪除 ${formatCount(nonDigital)} 列非數位發送資料、排除 ${formatCount(cancelled)} 列已取消資料。` +
-            (unmapped ? `另有 ${formatCount(unmapped)} 列商品料號未在定價對照表中，R、T 欄保留空白或未納入折扣。` : '')
+            (unmapped ? `另有 ${formatCount(unmapped)} 列商品料號未在訂價對照表中，R、T 欄保留空白或未納入折扣。` : '')
           );
         } catch (error) {
           console.error(error);
